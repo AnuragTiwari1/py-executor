@@ -11,25 +11,12 @@ import shutil
 import resource
 from typing import Tuple, Optional, Union, List
 
-try:
-    from ..configs import SEARCH_TYPE
-except ImportError:
-    import sys
-    from pathlib import Path
-
-    sys.path.append(str(Path(__file__).parent.parent))
-    from configs import SEARCH_TYPE
 # Timeout for code execution in seconds
 TIMEOUT = 10
 PRE_IMPORT_LIBS = "from string import *\nfrom re import *\nfrom datetime import *\nfrom collections import *\nfrom heapq import *\nfrom bisect import *\nfrom copy import *\nfrom math import *\nfrom random import *\nfrom statistics import *\nfrom itertools import *\nfrom functools import *\nfrom operator import *\nfrom io import *\nfrom sys import *\nfrom json import *\nfrom builtins import *\nfrom typing import *\nimport string\nimport re\nimport datetime\nimport collections\nimport heapq\nimport bisect\nimport copy\nimport math\nimport random\nimport statistics\nimport itertools\nimport functools\nimport operator\nimport io\nimport sys\nimport json\nsys.setrecursionlimit(6*10**5)\n\n"
 filejail_command_exists = shutil.which("firejail") is not None
 current_file_path = os.path.abspath(__file__)
 current_directory = os.path.dirname(current_file_path)
-if SEARCH_TYPE == "LOCAL":
-    PRE_IMPORT_LIBS2 = f"""import os,sys,json\nsys.path.append("{current_directory}")\nfrom search_client import *\n"""
-else:
-    PRE_IMPORT_LIBS2 = f"""import os,sys,json\nsys.path.append("{current_directory}")\nfrom google_search_client import *\n"""
-PRE_IMPORT_LIBS = PRE_IMPORT_LIBS + "\n" + PRE_IMPORT_LIBS2 + "\n\n"
 
 
 def check_forbidden_imports(code: str) -> bool:
@@ -102,42 +89,42 @@ def wrap_code_blocks(code: Union[str, List[str]]) -> str:
 def parse_and_exec_salvageable(code_string):
     # Split the code into lines
     lines = code_string.splitlines()
-    
+
     # Try to execute code incrementally, line by line or in blocks
     current_block = ""
     local_namespace = {}
-    
+
     for line in lines:
         # Add the current line to our accumulating block
         if current_block:
             current_block += "\\n" + line
         else:
             current_block = line
-            
+
         # Skip empty lines or comments
         if not line.strip() or line.strip().startswith('#'):
             continue
-            
+
         # Try to parse the current block to check for syntax
         try:
             ast.parse(current_block)
-            
+
             # If it parses successfully, try to execute it
             try:
                 # Create a new local namespace for this execution
                 exec(current_block, globals(), local_namespace)
-                
+
                 # Clear the block after successful execution
                 current_block = ""
             except Exception as e:
                 print(f"Runtime error in block: {e}")
                 current_block = ""  # Reset the block after a runtime error
-                
+
         except SyntaxError:
             # If we have a syntax error in the accumulated block,
             # don't reset yet - we might need more lines to complete the syntax
             pass
-    
+
     return local_namespace
 """
 
@@ -224,7 +211,6 @@ def execute_python(
 
     if pre_import_lib:
         code = PRE_IMPORT_LIBS + code
-    code = PRE_IMPORT_LIBS2 + code
     with open(file_path, "w") as f:
         f.write(code)
     # print(code)
