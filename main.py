@@ -1,19 +1,19 @@
 from fastapi import FastAPI, HTTPException
-# from fastapi_mcp import MCPRouter, DataRequest
+from pydantic import BaseModel
 from typing import Dict, Any, Optional
 from code_executor import PythonCodeTool
 
-app = FastAPI()
-# mcp = MCPRouter()
-# app.include_router(mcp.router)
+class CodeExecutionRequest(BaseModel):
+    code: str
+    stdin: Optional[str] = ""
 
+app = FastAPI()
 code_executor = PythonCodeTool()
 
-# @mcp.data_processor("python/execute")
 @app.post('/execute-python')
-async def execute_python(request: DataRequest) -> Dict[str, Any]:
+async def execute_python(request: CodeExecutionRequest) -> Dict[str, Any]:
     """
-    Execute Python code using the MCP protocol.
+    Execute Python code.
     Request format:
     {
         "code": "print('Hello World')",
@@ -21,9 +21,8 @@ async def execute_python(request: DataRequest) -> Dict[str, Any]:
     }
     """
     try:
-        data = request.data
-        code = data.get("code")
-        stdin = data.get("stdin", "")
+        code = request.code
+        stdin = request.stdin
 
         if not code:
             raise HTTPException(status_code=400, detail="No code provided")

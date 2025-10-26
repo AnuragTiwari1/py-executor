@@ -1,0 +1,47 @@
+#!/bin/bash
+
+# Test 1: Basic Hello World
+echo "Test 1: Basic Hello World"
+curl -X POST http://192.168.1.113:8000/execute-python \
+-H "Content-Type: application/json" \
+-d '{"code": "print(\"Hello World\")", "stdin": "optional input"}'
+
+echo -e "\n\n"
+
+# Test 2: Mathematical calculation
+echo "Test 2: Mathematical calculation"
+curl -X POST http://192.168.1.113:8000/execute-python \
+-H "Content-Type: application/json" \
+-d '{"code": "a = 10\nb = 20\nprint(f\"Sum: {a + b}\")", "stdin": ""}'
+
+echo -e "\n\n"
+
+# Test 3: Input handling
+echo "Test 3: Input handling"
+curl -X POST http://192.168.1.113:8000/execute-python \
+-H "Content-Type: application/json" \
+-d '{"code": "name = input(\"Enter your name: \")\nprint(f\"Hello, {name}!\")", "stdin": "John"}'
+
+echo -e "\n\n"
+
+# Test 4: Error handling
+echo "Test 4: Error handling"
+curl -X POST http://192.168.1.113:8000/execute-python \
+-H "Content-Type: application/json" \
+-d '{"code": "print(undefined_variable)", "stdin": ""}'
+
+echo -e "\n\n"
+
+# Test 5: Loop example
+echo "Test 5: Loop example"
+curl -X POST http://192.168.1.113:8000/execute-python \
+-H "Content-Type: application/json" \
+-d '{"code": "for i in range(5):\n    print(f\"Count: {i}\")", "stdin": ""}'
+
+echo -e "\n\n"
+
+# Test 6: Timeout test with infinite loop
+echo "Test 6: Timeout test"
+curl -X POST http://192.168.1.113:8000/execute-python \
+-H "Content-Type: application/json" \
+-d '{"code": "import time\nwhile True:\n    print(\"Running...\")\n    time.sleep(1)", "stdin": ""}'
