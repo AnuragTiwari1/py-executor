@@ -48,8 +48,18 @@ curl -X POST http://192.168.1.113:8000/execute-python \
 
 echo -e "\n\n"
 
-# Test 7: MCP Manifest
-echo "Test 7: Get MCP Manifest"
+# Test 7: MCP Base Endpoints
+echo "Test 7.1: Get MCP Info"
+curl -X GET http://192.168.1.113:8000/mcp
+
+echo -e "\n\n"
+
+echo "Test 7.2: Post MCP Info"
+curl -X POST http://192.168.1.113:8000/mcp
+
+echo -e "\n\n"
+
+echo "Test 7.3: Get MCP Manifest"
 curl -X GET http://192.168.1.113:8000/.well-known/mcp-manifest
 
 echo -e "\n\n"

@@ -108,6 +108,26 @@ async def get_manifest() -> MCPManifest:
     """Return the MCP manifest describing this service's capabilities."""
     return MCPManifest()
 
+@app.get("/mcp")
+async def get_mcp_info() -> JSONResponse:
+    """Get MCP service information."""
+    return JSONResponse(content={
+        "status": "success",
+        "schema_version": "v1",
+        "service_available": True,
+        "message": "Python Code Executor MCP service is running"
+    })
+
+@app.post("/mcp")
+async def post_mcp_info() -> JSONResponse:
+    """Health check and service status."""
+    return JSONResponse(content={
+        "status": "success",
+        "schema_version": "v1",
+        "service_available": True,
+        "message": "Python Code Executor MCP service is ready to accept requests"
+    })
+
 @app.post("/mcp/actions/{action_name}")
 async def handle_action(action_name: str, request: MCPActionRequest) -> JSONResponse:
     """Handle MCP action requests."""
