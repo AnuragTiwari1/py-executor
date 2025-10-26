@@ -45,3 +45,23 @@ echo "Test 6: Timeout test"
 curl -X POST http://192.168.1.113:8000/execute-python \
 -H "Content-Type: application/json" \
 -d '{"code": "import time\nwhile True:\n    print(\"Running...\")\n    time.sleep(1)", "stdin": ""}'
+
+echo -e "\n\n"
+
+# Test 7: MCP Manifest
+echo "Test 7: Get MCP Manifest"
+curl -X GET http://192.168.1.113:8000/.well-known/mcp-manifest
+
+echo -e "\n\n"
+
+# Test 8: MCP Action
+echo "Test 8: Execute Python via MCP"
+curl -X POST http://192.168.1.113:8000/mcp/actions/execute_python \
+-H "Content-Type: application/json" \
+-d '{
+    "action": "execute_python",
+    "action_input": {
+        "code": "print(\"Hello from MCP!\")",
+        "stdin": ""
+    }
+}'
