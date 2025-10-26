@@ -414,7 +414,7 @@ if __name__ == "__main__":
     tool = PythonCodeTool()
     print(
         tool.conduct_action(
-            "dsads```python\nprint(web_search('Who is the president of US in 2004', 4))#\nprint(visit_webpage('https://pubmed.gov/article/pubmed23n0054_6578'))```",
+            "dsads```python\nprint('hello')```",
             {},
         )[0]
     )
