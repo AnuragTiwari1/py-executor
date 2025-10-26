@@ -1,0 +1,15 @@
+[Unit]
+Description=Python Code Executor API Server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/executor-mcp
+Environment="PATH=/opt/executor-mcp/.venv/bin:$PATH"
+ExecStart=/opt/executor-mcp/.venv/bin/python /opt/executor-mcp/main.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
