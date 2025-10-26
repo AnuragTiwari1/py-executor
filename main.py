@@ -95,7 +95,7 @@ async def execute_python(request: CodeExecutionRequest) -> Dict[str, Any]:
         output, has_error, executed_code = code_executor.conduct_action(formatted_code, {"stdin": stdin})
 
         return {
-            "output": output,
+            "result": output,
             "has_error": has_error,
             "executed_code": executed_code
         }
