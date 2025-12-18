@@ -12,10 +12,7 @@ app = FastAPI()
 code_executor = PythonCodeTool()
 
 # Create and mount MCP
-mcp = FastApiMCP(app)
-mcp.mount()
-
-@app.post('/execute-python')
+@app.post('/execute-python', operation_id="execute_python", summary="Execute Python code to return the results")
 async def execute_python_direct(request: CodeExecutionRequest) -> Dict[str, Any]:
     """
     Execute Python code.
@@ -46,12 +43,13 @@ async def execute_python_direct(request: CodeExecutionRequest) -> Dict[str, Any]
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# Add MCP capability
-@mcp.action()
-async def execute_python(code: str, stdin: str = "") -> Dict[str, Any]:
-    """Execute Python code with optional stdin input."""
-    result = await execute_python_direct(CodeExecutionRequest(code=code, stdin=stdin))
-    return result
+mcp = FastApiMCP(app,
+        name="My FastAPI MCP",
+        description="an mcp tool to execute python code to get result",
+    )
+
+mcp.mount_http()
+
 
 if __name__ == "__main__":
     import uvicorn
